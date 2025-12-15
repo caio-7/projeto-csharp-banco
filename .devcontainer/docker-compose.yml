@@ -1,0 +1,22 @@
+version: '3.8'
+services:
+  app:
+    image: mcr.microsoft.com/devcontainers/dotnet:8.0
+    volumes:
+      - ..:/workspaces:cached
+    command: sleep infinity
+    networks:
+      - lab-network
+
+  db:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: adminpassword
+      POSTGRES_DB: meubanco
+    networks:
+      - lab-network
+
+networks:
+  lab-network:
